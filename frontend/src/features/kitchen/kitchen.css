@@ -1,0 +1,48 @@
+.kitchen { padding: 22px clamp(16px, 2.2vw, 54px); font-size: clamp(18px, 1.35vw, 27px) }
+.k-top, .k-head, .k-actions, .k-notice { display: flex; align-items: center; gap: 16px }
+.k-top { margin-bottom: 26px; flex-wrap: wrap }
+.k-top b { background: var(--beige); color: var(--teja); padding: 6px 24px; font-size: .8em; border-radius: 30px }
+.k-top span { font-size: .88em; color: var(--cafe) }
+.k-top span:first-of-type { margin-left: auto }
+.k-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px, 1.4vw, 32px) }
+.k-grid article, .k-empty {
+  border: 1px solid #dfcebc; border-radius: 16px; background: var(--marfil);
+  overflow-wrap: anywhere; display: flex; flex-direction: column; min-height: 52vh
+}
+.k-head {
+  justify-content: space-between; background: #efe3d4; border-radius: 15px;
+  padding: 1em; font-size: .88em; font-variant-numeric: tabular-nums
+}
+.k-grid article:first-child .k-head { background: var(--espresso); color: var(--marfil) }
+.k-head h3, .k-head b { display: block; font-size: 1.68em; margin: 0 0 4px; line-height: 1.25 }
+.k-head div:last-child { text-align: right }
+.k-grid article:first-child .k-head div { color: #ffd194 }
+.k-grid article:first-child .k-head :is(h3,b) { color: white }
+.k-grid ul { flex: 1; list-style: none; padding: 0 1em; margin: .85em 0; font-weight: 600; font-size: 1.08em }
+.k-grid li { margin: .5em 0 }
+.k-grid li b { margin-right: .25em }
+.k-grid small { color: var(--teja); font-size: .7em }
+.k-grid li small { display: inline-block; margin-left: .6em }
+.k-note { margin: .25em 1em; padding: .75em; background: var(--beige); border-radius: 10px; white-space: pre-wrap }
+.k-actions { padding: 1em; gap: .6em }
+.k-actions button { min-height: 60px; padding: .5em .8em; font-size: .95em }
+.k-actions button:first-child { background: var(--marfil); color: #932d20; border: 1px solid #ab8266 }
+.k-actions button:last-child { background: #235d47; flex: 1 }
+.k-actions button:hover:enabled { outline: 3px solid #bc965f }
+.k-empty { min-height: 62vh; justify-content: center; align-items: center; text-align: center; padding: 20px }
+.k-empty span { color: #235d47; background: #e0eee5; font-size: 58px; width: 106px; line-height: 106px; border-radius: 50%; margin-bottom: 20px }
+.k-hint { font-size: .78em; text-align: center }
+.k-warning, .k-notice { background: var(--beige); padding: 10px 3vw; color: var(--teja); margin: 0 auto 12px }
+.k-notice { justify-content: space-between; background: #e0eee5; color: #235d47; margin: 8px 3vw; border-radius: 12px }
+.k-notice.CANCELADO { background: #fce8e1; color: #932d20 }
+@media(max-width: 1060px) {
+  .k-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .k-grid article { min-height: 380px }
+  .k-top { gap: 10px }
+}
+@media(max-width: 700px) {
+  .k-grid { grid-template-columns: minmax(0,1fr) }
+  .k-top span:first-of-type { margin-left: 0 }
+  .k-actions { padding: 12px }
+  .k-actions button { padding-inline: 8px }
+}

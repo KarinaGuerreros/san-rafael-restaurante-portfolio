@@ -1,0 +1,159 @@
+# Dependencias de la aplicación
+
+Inventario por versión bloqueada. Cada entrada conserva la declaración de su paquete. El inventario incluye dependencias transitivas, herramientas de construcción y variantes por plataforma. No implica que todas se carguen en ejecución ni acredita compatibilidad jurídica. Las imágenes de sistema y sus paquetes internos requieren revisión separada.
+
+## Packagist · 93 entradas
+
+| Paquete | Versión | Licencia declarada |
+|---|---|---|
+| brick/math | 1.0.0 | MIT |
+| carbonphp/carbon-doctrine-types | 3.2.1 | MIT |
+| clue/redis-protocol | v0.3.2 | MIT |
+| clue/redis-react | v2.8.0 | MIT |
+| dflydev/dot-access-data | v3.0.3 | MIT |
+| doctrine/inflector | 2.1.1 | MIT |
+| doctrine/lexer | 3.0.3 | MIT |
+| dompdf/dompdf | v3.1.6 | LGPL-2.1 |
+| dompdf/php-font-lib | 1.0.2 | LGPL-2.1-or-later |
+| dompdf/php-svg-lib | 1.0.2 | LGPL-3.0-or-later |
+| dragonmantank/cron-expression | v3.6.1 | MIT |
+| egulias/email-validator | 4.0.5 | MIT |
+| evenement/evenement | v3.0.2 | MIT |
+| fruitcake/php-cors | v1.4.0 | MIT |
+| graham-campbell/result-type | v1.2.0 | MIT |
+| guzzlehttp/guzzle | 8.8.1 | MIT |
+| guzzlehttp/promises | 3.2.0 | MIT |
+| guzzlehttp/psr7 | 3.6.2 | MIT |
+| guzzlehttp/uri-template | v2.0.1 | MIT |
+| laravel/framework | v13.47.0 | MIT |
+| laravel/prompts | v0.3.29 | MIT |
+| laravel/reverb | v1.15.0 | MIT |
+| laravel/serializable-closure | v2.2.0 | MIT |
+| league/commonmark | 2.10.12 | BSD-3-Clause |
+| league/config | v1.2.0 | BSD-3-Clause |
+| league/flysystem | 3.36.0 | MIT |
+| league/flysystem-local | 3.35.3 | MIT |
+| league/mime-type-detection | 1.17.0 | MIT |
+| league/uri | 7.10.1 | MIT |
+| league/uri-interfaces | 7.10.1 | MIT |
+| masterminds/html5 | 2.13.0 | MIT |
+| monolog/monolog | 3.13.0 | MIT |
+| nesbot/carbon | 3.15.2 | MIT |
+| nette/schema | v1.4.0 | BSD-3-Clause, GPL-2.0-only, GPL-3.0-only |
+| nette/utils | v4.1.6 | BSD-3-Clause, GPL-2.0-only, GPL-3.0-only |
+| nunomaduro/termwind | v2.4.1 | MIT |
+| phpoption/phpoption | 1.10.0 | Apache-2.0 |
+| psr/clock | 1.0.0 | MIT |
+| psr/container | 2.0.2 | MIT |
+| psr/event-dispatcher | 1.0.0 | MIT |
+| psr/http-client | 1.0.3 | MIT |
+| psr/http-factory | 1.1.0 | MIT |
+| psr/http-message | 2.0 | MIT |
+| psr/log | 3.0.2 | MIT |
+| psr/simple-cache | 3.0.0 | MIT |
+| pusher/pusher-php-server | 7.3.0 | MIT |
+| ramsey/collection | 2.1.1 | MIT |
+| ramsey/uuid | 4.10.0 | MIT |
+| ratchet/rfc6455 | v0.4.1 | MIT |
+| react/cache | v1.2.0 | MIT |
+| react/dns | v1.14.0 | MIT |
+| react/event-loop | v1.6.0 | MIT |
+| react/promise | v3.3.0 | MIT |
+| react/promise-timer | v1.11.0 | MIT |
+| react/socket | v1.17.0 | MIT |
+| react/stream | v1.4.0 | MIT |
+| sabberworm/php-css-parser | v9.5.0 | MIT |
+| shuchkin/simplexlsxgen | 1.5.17 | MIT |
+| symfony/clock | v8.2.0 | MIT |
+| symfony/console | v8.2.1 | MIT |
+| symfony/css-selector | v8.2.1 | MIT |
+| symfony/deprecation-contracts | v3.8.1 | MIT |
+| symfony/error-handler | v8.2.2 | MIT |
+| symfony/event-dispatcher | v8.2.1 | MIT |
+| symfony/event-dispatcher-contracts | v3.8.1 | MIT |
+| symfony/finder | v8.2.1 | MIT |
+| symfony/http-foundation | v8.2.2 | MIT |
+| symfony/http-kernel | v8.2.2 | MIT |
+| symfony/mailer | v8.2.2 | MIT |
+| symfony/mime | v8.2.2 | MIT |
+| symfony/polyfill-ctype | v1.37.0 | MIT |
+| symfony/polyfill-deepclone | v1.44.1 | MIT |
+| symfony/polyfill-intl-grapheme | v1.44.1 | MIT |
+| symfony/polyfill-intl-idn | v1.43.0 | MIT |
+| symfony/polyfill-intl-normalizer | v1.43.0 | MIT |
+| symfony/polyfill-mbstring | v1.44.1 | MIT |
+| symfony/polyfill-php80 | v1.43.0 | MIT |
+| symfony/polyfill-php82 | v1.43.0 | MIT |
+| symfony/polyfill-php84 | v1.43.0 | MIT |
+| symfony/polyfill-php85 | v1.44.0 | MIT |
+| symfony/polyfill-php86 | v1.44.1 | MIT |
+| symfony/polyfill-time | v1.42.0 | MIT |
+| symfony/process | v8.2.1 | MIT |
+| symfony/routing | v8.2.2 | MIT |
+| symfony/service-contracts | v3.8.1 | MIT |
+| symfony/string | v8.2.1 | MIT |
+| symfony/translation | v8.2.1 | MIT |
+| symfony/translation-contracts | v3.8.1 | MIT |
+| symfony/uid | v8.2.1 | MIT |
+| symfony/var-dumper | v8.2.1 | MIT |
+| tijsverkoyen/css-to-inline-styles | v2.4.0 | BSD-3-Clause |
+| vlucas/phpdotenv | v5.8.1 | BSD-3-Clause |
+| voku/portable-ascii | 2.1.1 | MIT |
+
+## npm · 53 entradas
+
+| Paquete | Versión | Licencia declarada |
+|---|---|---|
+| @oxc-project/types | 0.162.0 | MIT |
+| @rolldown/binding-android-arm-eabi | 1.5.0 | MIT |
+| @rolldown/binding-android-arm64 | 1.5.0 | MIT |
+| @rolldown/binding-darwin-arm64 | 1.5.0 | MIT |
+| @rolldown/binding-darwin-x64 | 1.5.0 | MIT |
+| @rolldown/binding-freebsd-x64 | 1.5.0 | MIT |
+| @rolldown/binding-linux-arm-gnueabihf | 1.5.0 | MIT |
+| @rolldown/binding-linux-arm64-gnu | 1.5.0 | MIT |
+| @rolldown/binding-linux-arm64-musl | 1.5.0 | MIT |
+| @rolldown/binding-linux-ppc64-gnu | 1.5.0 | MIT |
+| @rolldown/binding-linux-s390x-gnu | 1.5.0 | MIT |
+| @rolldown/binding-linux-x64-gnu | 1.5.0 | MIT |
+| @rolldown/binding-linux-x64-musl | 1.5.0 | MIT |
+| @rolldown/binding-openharmony-arm64 | 1.5.0 | MIT |
+| @rolldown/binding-wasm32-wasi | 1.5.0 | MIT |
+| @rolldown/binding-win32-arm64-msvc | 1.5.0 | MIT |
+| @rolldown/binding-win32-x64-msvc | 1.5.0 | MIT |
+| @rolldown/pluginutils | 1.1.2 | MIT |
+| @types/react | 19.3.4 | MIT |
+| @types/react-dom | 19.3.0 | MIT |
+| @vitejs/plugin-react | 6.3.1 | MIT |
+| csstype | 3.2.4 | MIT |
+| detect-libc | 2.1.2 | Apache-2.0 |
+| fdir | 6.5.0 | MIT |
+| fsevents | 2.3.3 | MIT |
+| laravel-echo | 2.6.3 | MIT |
+| lightningcss | 1.33.0 | MPL-2.0 |
+| lightningcss-android-arm64 | 1.33.0 | MPL-2.0 |
+| lightningcss-darwin-arm64 | 1.33.0 | MPL-2.0 |
+| lightningcss-darwin-x64 | 1.33.0 | MPL-2.0 |
+| lightningcss-freebsd-x64 | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-arm-gnueabihf | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-arm64-gnu | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-arm64-musl | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-x64-gnu | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-x64-musl | 1.33.0 | MPL-2.0 |
+| lightningcss-win32-arm64-msvc | 1.33.0 | MPL-2.0 |
+| lightningcss-win32-x64-msvc | 1.33.0 | MPL-2.0 |
+| nanoid | 3.3.20 | MIT |
+| napi-windows-process-start-time | 0.1.0 | MIT |
+| picocolors | 1.1.1 | ISC |
+| picomatch | 4.0.7 | MIT |
+| postcss | 8.5.35 | MIT |
+| pusher-js | 8.6.0 | MIT |
+| react | 19.3.1 | MIT |
+| react-dom | 19.3.1 | MIT |
+| rolldown | 1.5.0 | MIT |
+| scheduler | 0.28.0 | MIT |
+| source-map-js | 1.3.0 | BSD-3-Clause |
+| tinyglobby | 0.2.17 | MIT |
+| tweetnacl | 1.0.3 | Unlicense |
+| typescript | 5.9.3 | Apache-2.0 |
+| vite | 8.4.4 | MIT |

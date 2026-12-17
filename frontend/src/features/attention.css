@@ -1,0 +1,75 @@
+.attention, .return-room { margin: auto; max-width: 1240px; padding: 24px 3vw; overflow-wrap: anywhere }
+.return-room { padding-bottom: 0 }
+.attention h3 { margin: 22px 0 14px; font: bold 1.5rem Georgia, serif }
+.attention .pair, .room-head, .attention .tabs, .attention .quantity {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap
+}
+.attention .pair { justify-content: space-between; margin: 12px 0 }
+.attention .room-head > div { margin-right: auto }
+.attention .eyebrow { color: var(--cafe); font-size: .85rem }
+.attention .tabs { margin: 22px 0; gap: 8px }
+.room-head button, .attention .tabs button, .attention .food, .attention .floor button {
+  background: var(--marfil); color: var(--teja); border: 1px solid #b4947c; min-width: 0
+}
+.room-head button { min-width: 128px }
+.attention .tabs button { min-height: 44px; padding: 8px 16px }
+.attention .tabs [aria-pressed=true] { background: var(--espresso); color: white; border-color: transparent }
+.attention .floor { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px }
+.attention .floor button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; min-height: 166px; padding: 14px 6px; border-color: #deccba;
+  border-radius: 16px; color: var(--espresso); font-size: 14px; font-weight: 500
+}
+.attention .floor button::before { content: ''; background: #235d45; width: 40px; height: 5px; border-radius: 6px }
+.attention .floor b { font-size: 32px }
+.attention .floor strong { color: #235d45; font-size: 16px }
+.attention .floor .mine { background: var(--espresso); color: var(--marfil) }
+.attention .floor .mine strong { color: #ffc176 }
+.attention .floor .mine::before { background: #ffc176 }
+.attention .floor .taken { background: #ebe1d5; opacity: 1; cursor: default }
+.attention .floor .taken::before { background: #ab9d8c }
+.attention .floor .taken strong { color: var(--cafe) }
+.attention .floor button:hover:enabled, .attention .food:hover:enabled { outline: 2px solid #b18b58 }
+.attention .elapsed { font-variant-numeric: tabular-nums }
+.attention .pair .elapsed { background: var(--beige); color: var(--teja); padding: 6px 20px; border-radius: 24px }
+.attention .sheet, .attention .food { background: var(--marfil); border: 1px solid #dfcebc; border-radius: 14px }
+.attention .sheet { padding: 20px; margin-top: 16px }
+.attention .sheet h3 { margin: 0 }
+.attention .delivery, .attention .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.attention .delivery { gap: 24px; padding: 32px }
+.attention .delivery > :nth-child(n+3) { grid-column: 1 / -1 }
+.attention .compose-order { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); gap: 24px }
+.attention .food {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+  color: var(--espresso); padding: 14px; min-height: 92px; flex-wrap: wrap
+}
+.attention .food img { width: 68px; height: 64px; object-fit: cover; border-radius: 8px }
+.attention .food > span { flex: 1 1 70px }
+.attention .food span span { display: block; margin-top: 8px; font-weight: 500; color: var(--cafe) }
+.attention .food b, .attention .quantity button {
+  display: grid; place-items: center; padding: 8px; min-width: 44px; min-height: 44px;
+  border-radius: 10px; background: var(--beige); color: var(--teja)
+}
+.attention .food:disabled { cursor: default }
+.attention .basket { margin: 0; align-self: start; position: sticky; top: 10px; max-height: calc(100dvh - 20px); overflow: auto }
+.attention .entry, .attention .sum { border-top: 1px solid #deccba; padding: 12px 0 }
+.attention .entry { font-weight: bold }
+.attention .quantity { gap: 20px }
+.attention .basket label, .attention footer { margin-top: 16px }
+.attention .basket > button { width: 100% }
+.attention .sum b { font-size: 1.3rem }
+.attention .success { color: #235d45; background: #e0eee5; border-radius: 12px; padding: 14px; margin: 0 0 10px }
+@media (max-width: 900px) {
+  .attention .floor { gap: 8px }
+  .attention .compose-order { gap: 12px; grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr) }
+  .attention .food { padding: 10px }
+  .attention .sheet { padding: 14px }
+  .room-head button { min-width: 0 }
+}
+@media (max-width: 700px) {
+  .attention .floor { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .attention .delivery, .attention .compose-order { grid-template-columns: minmax(0, 1fr) }
+  .attention .basket { position: static; max-height: none }
+  .attention .room-head > div { width: 100% }
+  .attention .room-head button, .attention .tabs button { flex: 1; padding-inline: 8px }
+}

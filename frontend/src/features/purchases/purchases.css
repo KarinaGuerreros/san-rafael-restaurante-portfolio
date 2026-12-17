@@ -1,0 +1,32 @@
+.purchases main { min-width: 0; overflow-wrap: anywhere }
+.purchases .row { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; margin: 16px 0 }
+.purchases .row > label, .purchases .row > div { flex: 1 1 130px; min-width: 0 }
+.purchases .heading { align-items: center; margin-top: 0 }
+.purchases .heading h1 { flex: 1 }
+.purchases .heading label, .purchases .end label { max-width: 275px }
+.purchases .end { justify-content: flex-end; align-items: center }
+.purchases .check { display: flex; gap: 12px; align-items: center; font-size: 16px; color: var(--espresso); cursor: pointer }
+.purchases input[type=checkbox] { width: 22px; min-width: 22px; min-height: 22px; accent-color: var(--teja) }
+.purchases .paper { background: var(--marfil); padding: 22px; border-radius: 14px; border: 1px solid #e5d9ca; margin: 12px 0 }
+.purchases summary { cursor: pointer; font-weight: 700 }
+.purchases h3 { margin: 14px 0 6px; font-family: 'Noto Serif', Georgia, serif }
+.purchases .item { margin: 0 0 24px }
+.purchases .item label:first-child, .purchases .item .supplier { flex-grow: 1.4 }
+.purchases .outline { background: var(--marfil); border: 1px solid #a7907c; color: var(--teja) }
+.purchases .difference { background: var(--beige); color: var(--teja); border-radius: 8px; padding: 12px; font-weight: 600 }
+.purchases .accepted { font-weight: bold; color: #235944; font-size: 18px }
+.purchases fieldset { display: block }
+.purchases details section { margin-bottom: 18px }
+@media(max-width:1199px) {
+  .workspace.purchases { display: block }
+  .purchases nav { display: flex; flex-direction: row; flex-wrap: wrap; padding: 6px }
+  .purchases nav small { display: none }
+}
+@media(max-width:700px) {
+  .purchases .paper { padding: 14px }
+  .purchases .row > label, .purchases .row > div, .purchases .heading h1 { flex-basis: 100%; max-width: 100% }
+  .purchases .row { gap: 10px }
+  .purchases nav button { font-size: 14px; padding-inline: 9px }
+  .purchases .heading label { flex-basis: 145px }
+  .purchases .item { border-bottom: 1px solid #e5d9ca; padding-bottom: 16px }
+}

@@ -1,0 +1,121 @@
+name: san-rafael-restaurante
+
+x-env: &app
+  APP_NAME: San Rafael Restaurante
+  APP_ENV: local
+  APP_DEBUG: "false"
+  APP_KEY: ${APP_KEY:?}
+  APP_URL: https://${LAN_IP:?}
+  APP_LOCALE: es
+  LOG_CHANNEL: stderr
+  SESSION_DRIVER: file
+  SESSION_COOKIE: sr_restaurante_session
+  SESSION_LIFETIME: 30
+  SESSION_ENCRYPT: "true"
+  SESSION_SECURE_COOKIE: "true"
+  SESSION_HTTP_ONLY: "true"
+  SESSION_SAME_SITE: lax
+  CACHE_STORE: file
+  QUEUE_CONNECTION: sync
+  QUEUE_FAILED_DRIVER: "null"
+  BCRYPT_ROUNDS: 12
+  LAN_IP: ${LAN_IP:?}
+  REVERB_APP_ID: ${REVERB_APP_ID:?}
+  REVERB_APP_KEY: ${REVERB_APP_KEY:?}
+  REVERB_APP_SECRET: ${REVERB_APP_SECRET:?}
+  REVERB_HOST: reverb
+  REVERB_PORT: 8080
+  REVERB_SCHEME: http
+
+x-runtime: &runtime
+  image: san-rafael-restaurante-php:dev
+  user: "${LOCAL_UID:?}:${LOCAL_GID:?}"
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  volumes:
+    - ./backend:/var/www/backend:z
+
+services:
+  mysql:
+    image: mysql:8.4@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
+    restart: unless-stopped
+    networks: [datos]
+    environment:
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+      MYSQL_DATABASE: san_rafael_restaurante
+      MYSQL_USER: sr_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/local.cnf:/etc/mysql/conf.d/local.cnf:ro,Z
+      - ./docker/mysql/10-permisos.sh:/docker-entrypoint-initdb.d/10-permisos.sh:ro,Z
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h127.0.0.1 -u sr_app san_rafael_restaurante -e "SELECT 1" >/dev/null']
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 30s
+
+  php:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    volumes:
+      - ./backend:/var/www/backend:z
+      - ./.local/sessions:/var/www/backend/storage/framework/sessions:Z
+      - ./.local/carta:/var/www/backend/storage/app/private/carta:Z
+    networks: [datos, aplicacion]
+    depends_on:
+      mysql: {condition: service_healthy}
+    environment:
+      <<: *app
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: san_rafael_restaurante
+      DB_USERNAME: sr_app
+      DB_PASSWORD: ${DB_PASSWORD:?}
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1',9000)?0:1);"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  reverb:
+    <<: *runtime
+    environment: *app
+    command: ["php", "artisan", "reverb:start", "--host=0.0.0.0", "--port=8080"]
+    networks: [aplicacion]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1',8080)?0:1);"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+
+  nginx:
+    image: san-rafael-restaurante-nginx:dev
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    restart: unless-stopped
+    ports: ["${LAN_IP:?}:443:443"]
+    volumes:
+      - ./.local/tls:/etc/nginx/tls:ro,Z
+    networks: [entrada, aplicacion]
+    depends_on:
+      php: {condition: service_healthy}
+      reverb: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -kfSs https://127.0.0.1/up >/dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+networks:
+  entrada: {}
+  aplicacion: {internal: true}
+  datos: {internal: true}
+volumes:
+  mysql_data: {}

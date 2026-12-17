@@ -1,0 +1,57 @@
+.finance main, .finance fieldset > *, .finance label { min-width: 0; overflow-wrap: anywhere }
+.finance fieldset { display: block }
+.finance .heading, .finance .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+.finance .heading { justify-content: space-between; margin: 4px 0 12px }
+.finance .controls { align-items: end }
+.finance .controls label { flex: 1 1 160px }
+.finance .filters label:first-child { flex: 1.6 1 210px }
+.finance .filters label:nth-child(4) { flex: 1 1 128px }
+.finance .shortcuts { gap: 0; margin-top: 6px }
+.finance .shortcuts button { font-size: 14px }
+.finance .end { justify-content: end; margin-top: 18px }
+.finance .push { margin-left: auto }
+.finance .outline { background: var(--marfil); border: 1px solid #a7907c; color: var(--teja); min-width: 110px }
+.finance button:disabled { cursor: default }
+.finance .paper, .finance article { background: var(--marfil); border: 1px solid #e5d9ca; border-radius: 14px; padding: 24px }
+.finance .expense-form { display: grid; gap: 24px; max-width: 980px }
+.finance .expense-form small { margin-bottom: 8px }
+.finance .pair, .finance .trio, .finance .cards { display: grid; gap: 18px; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.finance .trio, .finance .cards { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.finance .cards { margin: 18px 0 }
+.finance article { color: var(--cafe); font-weight: 600 }
+.finance article:first-child { background: var(--espresso); color: var(--beige) }
+.finance article b { display: block; font-size: clamp(20px, 2vw, 30px); color: var(--espresso); margin-top: 12px }
+.finance article:first-child b { color: var(--marfil) }
+.finance h2 { font-size: 23px; margin-top: 28px }
+.finance p { margin-top: 10px }
+.finance table { margin-top: 14px }
+.finance td, .finance th { padding: 12px; font-variant-numeric: tabular-nums }
+.finance td p { font-size: 14px; margin-top: 4px }
+.finance td button.link { padding: 4px 8px }
+.finance td.amount { font-weight: 600 }
+.finance .wide { overflow-x: auto }
+.finance .wide table { min-width: 1080px }
+.finance .wide td { font-size: 14px }
+@media(max-width:1199px) {
+  .workspace.finance { display: block }
+  .finance nav { display: flex; flex-direction: row; padding: 8px; flex-wrap: wrap }
+  .finance nav small { display: none }
+}
+@media(max-width:840px) {
+  .finance .wide table { min-width: 0 }
+  .finance td { gap: 12px; padding: 8px }
+  .finance td::before { flex-shrink: 0 }
+  .finance .trio, .finance .pair { grid-template-columns: minmax(0,1fr) }
+  .finance .cards { gap: 10px }
+  .finance article, .finance .paper { padding: 16px }
+  .finance .controls { gap: 8px }
+  .finance .controls button { min-width: auto; padding-inline: 10px; font-size: 14px }
+  .finance h1 { font-size: 27px }
+}
+@media(max-width:630px) {
+  .finance .cards { grid-template-columns: minmax(0,1fr) }
+  .finance article { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+  .finance article b { margin-top: 0 }
+  .finance .filters label:first-child { flex-basis: 100% }
+  .finance .push { margin-left: 0 }
+}

@@ -1,0 +1,41 @@
+.inventory main { min-width: 0; overflow-wrap: anywhere }
+.inventory .heading, .inventory .filters, .inventory .buttons, .inventory .balance {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.inventory .filters { align-items: end; justify-content: flex-start }
+.inventory .filters label { flex: 1 1 200px; max-width: 400px }
+.inventory .sheet {
+  display: grid; gap: 18px; margin-bottom: 18px; padding: 24px; background: var(--marfil);
+  border-radius: 14px; border: 1px solid #e5d9ca;
+}
+.inventory form { max-width: 680px }
+.inventory .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.inventory .balance { border-top: 1px solid #e5d9ca; padding-top: 14px }
+.inventory .buttons { justify-content: end; margin-top: 18px }
+.inventory .outline { color: var(--teja); background: var(--marfil); border: 1px solid #a7907c }
+.inventory .good { color: #235944; font-weight: bold }
+.inventory .warning { color: #9d3427; font-weight: 600 }
+.inventory .expired { color: #922b1f; background: #fce8e1 }
+.inventory td p, .inventory .balance p { font-size: 14px; margin-top: 4px }
+.inventory th, .inventory td { padding: 14px }
+.inventory td button.link { padding: 6px 8px }
+.inventory button:disabled { cursor: default }
+.inventory input:read-only, .inventory select:disabled { background: var(--crema) }
+.inventory fieldset, .inventory fieldset > *, .inventory label { min-width: 0 }
+@media(max-width:1199px) {
+  .workspace.inventory { display: block }
+  .inventory nav { display: flex; flex-direction: row; flex-wrap: wrap; padding: 8px }
+  .inventory nav small { display: none }
+}
+@media(max-width:840px) {
+  .inventory td:first-child { display: block; text-align: left }
+  .inventory td:last-child { gap: 10px; padding-top: 10px }
+  .inventory td { padding: 8px; align-items: center }
+  .inventory .filters label { max-width: none }
+  .inventory nav button { padding-inline: 10px; font-size: 14px }
+  .inventory .pair { grid-template-columns: 1fr }
+  .inventory .sheet { padding: 16px }
+  .inventory h1 { font-size: 26px }
+  .inventory .buttons { gap: 8px }
+  .inventory .buttons button { padding-inline: 12px }
+}
